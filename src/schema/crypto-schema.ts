@@ -1,0 +1,33 @@
+import { z } from 'zod'
+
+export const CurrencySchema = z.object({
+    code: z.string(),
+    name: z.string()
+})
+
+export const CryptoCurrencyResponseSchema = 
+    z.object({
+        CoinInfo: z.object({
+            FullName: z.string(),
+            Name: z.string()
+        })
+    })
+
+
+//especificar que la data de la api es arreglo...
+export const CryptoCurrenciesResponseSchema = z.array(CryptoCurrencyResponseSchema)
+
+export const PairSchema = z.object({
+    currency: z.string(),
+    criptocurrency: z.string()
+})
+
+//resultado de data
+export const CryptoPriceSchema = z.object({
+    IMAGEURL : z.string(),
+    PRICE: z.string(),
+    HIGHDAY: z.string(),
+    LOWDAY: z.string(),
+    LASTUPDATE: z.string(),
+    CHANGEPCT24HOUR : z.string()
+})
